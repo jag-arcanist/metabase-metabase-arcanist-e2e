@@ -1,0 +1,25 @@
+{
+  "appRuntime": {
+    "kind": "web",
+    "runner": "docker",
+    "entry": {
+      "type": "compose",
+      "files": ["docker-compose.arcanist.yml"],
+      "service": "web"
+    },
+    "url": {
+      "hostPort": 3000,
+      "path": "/"
+    },
+    "ready": {
+      "path": "/api/health",
+      "timeoutSeconds": 1800
+    },
+    "open": {
+      "path": "/"
+    },
+    "e2e": {
+      "testCommand": "bash scripts/arcanist-runtime-test.sh"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.arcanist
+    working_dir: /app
+    command: ["bash", "scripts/arcanist-runtime-start.sh"]
+    environment:
+      CI: "1"
+      HUSKY: "0"
+      MB_EDITION: "ee"
+      MB_JETTY_HOST: "0.0.0.0"
+      MB_JETTY_PORT: "3000"
+      MB_DB_FILE: "/tmp/metabase-arcanist/metabase"
+      MB_SITE_URL: "http://localhost:3000"
+      MB_ANON_TRACKING_ENABLED: "false"
+      MB_SEND_EMAIL_ON_FIRST_LOGIN_FROM_NEW_DEVICE: "false"
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - arcanist-bun-cache:/root/.bun/install/cache
+      - arcanist-m2-cache:/root/.m2
+      - arcanist-gitlibs-cache:/root/.gitlibs
+      - arcanist-metabase-data:/tmp/metabase-arcanist
+
+volumes:
+  arcanist-bun-cache:
+  arcanist-m2-cache:
+  arcanist-gitlibs-cache:
+  arcanist-metabase-data:
