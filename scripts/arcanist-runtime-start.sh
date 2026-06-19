@@ -15,4 +15,4 @@ export MB_SEND_EMAIL_ON_FIRST_LOGIN_FROM_NEW_DEVICE="${MB_SEND_EMAIL_ON_FIRST_LO
 git config --global --add safe.directory /app
 
 bun install --frozen-lockfile
-bun run dev-ee
+exec bun run dev-ee

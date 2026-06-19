@@ -4,22 +4,60 @@
     "runner": "docker",
     "entry": {
       "type": "compose",
-      "files": ["docker-compose.arcanist.yml"],
+      "files": [
+        "docker-compose.arcanist.yml"
+      ],
       "service": "web"
     },
     "url": {
-      "hostPort": 3000,
+      "hostPort": 3100,
       "path": "/"
+    },
+    "portMapping": {
+      "containerPort": 3000
     },
     "ready": {
       "path": "/api/health",
-      "timeoutSeconds": 1800
+      "timeoutSeconds": 900
     },
     "open": {
-      "path": "/"
+      "path": "/browse/databases"
     },
-    "e2e": {
-      "testCommand": "bash scripts/arcanist-runtime-test.sh"
+    "auth": {
+      "command": "node scripts/arcanist-auth.mjs",
+      "validatePath": "/browse/databases"
     }
+  },
+  "verify": {
+    "test": {
+      "command": "bash .arcanist/verify/validate-onboarding.sh",
+      "rules": [
+        {
+          "name": "arcanist-onboarding",
+          "paths": [
+            ".arcanist.json",
+            ".arcanist/**",
+            "ARCANIST.md",
+            "docker-compose.arcanist.yml",
+            "Dockerfile.arcanist",
+            "scripts/arcanist-auth.mjs",
+            "scripts/arcanist-runtime-start.sh",
+            "scripts/arcanist-runtime-test.sh"
+          ],
+          "command": "bash .arcanist/verify/validate-onboarding.sh"
+        }
+      ],
+      "timeoutSeconds": 120,
+      "skipPaths": [
+        "**/*.png",
+        "**/*.jpg",
+        "**/*.jpeg",
+        "**/*.gif",
+        "**/*.svg"
+      ]
+    }
+  },
+  "pr": {
+    "templatePath": ".github/PULL_REQUEST_TEMPLATE.md"
   }
 }

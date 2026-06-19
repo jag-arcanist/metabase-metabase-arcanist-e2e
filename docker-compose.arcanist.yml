@@ -12,11 +12,18 @@ services:
       MB_JETTY_HOST: "0.0.0.0"
       MB_JETTY_PORT: "3000"
       MB_DB_FILE: "/tmp/metabase-arcanist/metabase"
-      MB_SITE_URL: "http://localhost:3000"
+      MB_SITE_URL: "http://127.0.0.1:3100"
       MB_ANON_TRACKING_ENABLED: "false"
       MB_SEND_EMAIL_ON_FIRST_LOGIN_FROM_NEW_DEVICE: "false"
+      NODE_OPTIONS: "--max-old-space-size=2048"
     ports:
-      - "3000:3000"
+      - "3100:3000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 60
+      start_period: 300s
     volumes:
       - .:/app
       - arcanist-bun-cache:/root/.bun/install/cache
